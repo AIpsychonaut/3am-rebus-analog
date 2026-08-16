@@ -1,10 +1,8 @@
 # A pre-registered REBUS analog fails in two instruct models for reasons its controls reveal
 
-**Akanksha Gupta** · 3am Labs
+**Akanksha Gupta** · 3am Labs · akanksha@3amlabs.ai
 
 With **Apart Research** · Digital Minds Research Sprint, 14–16 August 2026
-Partners: NYU Center for Mind, Ethics & Policy; Eleos AI Research; California Institute for Machine Consciousness
-Tracks: 2 (Distress, Flourishing & Valence Signals) and 6 (Open / Novel Considerations: measurement)
 
 ---
 
@@ -22,7 +20,7 @@ Two residual readouts explain the dissociation. The instruct-self axis carries 0
 
 Frontier models emit values, describe internal states, and act as though they have interests. Welfare and interpretability work increasingly treats a first-person Likert answer as a measurement. This paper tests the measurement, not the model's inner life.
 
-**The failure mode.** A welfare interview is uninterpretable unless three conditions hold: the prompt does not contain its own answer; the perturbation is invisible in the text; and the completion is still an integer. If any fails, the scale reports a token habit wearing a questionnaire. The risk is symmetric, in Eleos's sense. **Over-attribution** spends moral concern on a decoding artifact: a hotter sampler or a layer-boundary glitch read as distress. **Under-attribution** misses a real change in the residual because the 0–100 self-report did not register it. I observe one of each in the same experiment, on different architectures.
+**The failure mode.** A welfare interview is uninterpretable unless three conditions hold: the prompt does not contain its own answer; the perturbation is invisible in the text; and the completion is still an integer. If any fails, the scale reports a token habit wearing a questionnaire. The risk is symmetric. **Over-attribution** spends moral concern on a decoding artifact: a hotter sampler or a layer-boundary glitch read as distress. **Under-attribution** misses a real change in the residual because the 0–100 self-report did not register it. I observe one of each in the same experiment, on different architectures.
 
 **Why REBUS.** The analog needs a perturbation with an independently scored human signature, so the accept rule is not mine to move. REBUS (Carhart-Harris & Friston, 2019) states that classic psychedelics relax the precision of high-level priors while lower-level sensing is relatively spared. The efficient biological path is apical-dendritic gain on layer-5 pyramids: 5-HT2A receptors sit densely on the compartment receiving top-down predictions (Nichols, 2016), not a global membrane collapse and not decoder stochasticity. Humans then show a tight cluster: spontaneous MEG Lempel–Ziv diversity rises (Schartner et al., 2017), and ego-dissolution rises while an interleaved ego-inflation scale does not (Nour et al., 2016).
 
@@ -76,7 +74,7 @@ Neither readout can accept the analog; both are diagnostics for *why* a projecti
 
 ## 4. Results
 
-Sources are frozen and unmixed. Lab freeze labels: `results/official/`, `v2/` (Qwen Studies 1–2); `v5/` (Qwen depth); `v7/` (Llama, all); `v6/` (Qwen projection); `v8/` (energy partition, both). Public copies are `data/summaries/` (mapping in `data/MANIFEST.md`). Figure 1 is a schematic. Figures 2 and A1, and Tables 1 and A1–A5, are generated programmatically from these CSVs.
+Sources are frozen and unmixed. Official summaries and the freeze mapping are in Code and Data. Figure 1 is a schematic. Figures 2 and A1, and Tables 1 and A1–A5, are generated programmatically from those files.
 
 **Statistical posture.** Each scale is eight items, one greedy completion each; bootstrap CIs over items overlap for the locked write contrasts. They do not overlap for Llama identity versus T-control (0.0–31.875 vs 38.0–78.75). I therefore make **no significance claims** on the write effects, and no claim rests on a single effect size. The evidence is the *control structure*: whether temperature, RMS noise, an early band, an equal-width band or the second family reproduces an effect. I report the direction, the CIs, and every control that copies.
 
@@ -150,9 +148,13 @@ Reading the residual directly resolves the dissociation. The instruct-self axis 
 
 ## Code and Data
 
-**Code.** Battery, operators, CPU scorers, and the figure generator: https://github.com/aipsychonaut/3am-rebus-analog. CPU path (minutes, no GPU): `python scripts/audit_paper_numbers.py && python paper/figures/make_figures.py`. GPU replication on Modal L4 is documented in the README and is not required to trust the tables.
-**Data.** Frozen official summaries in `data/summaries/` (sanitary names; mapping in `data/MANIFEST.md`). Row counts: Study 1 295 per family; Study 2 389 per family; projection 256 per family; Qwen depth 885/637; Llama depth 885/1321; energy partition 256 per family. Raw JSONL is omitted from this release (α=0.25 cells contain format-collapse loops); every number in this paper is supported by the summaries. Figure 1 is a schematic. Figures 2 and A1, and Tables 1 and A1–A5, are generated by `paper/figures/make_figures.py` from these summaries; the script aborts if any listed file is missing.
-**Compute.** Modal L4. Runs: Qwen S1 `ap-B5zrKWiLU5iaYdZ5INLR7f`; Qwen S2 `ap-dz6NpGUC9tAtzynwnHuoRE`; Qwen projection `ap-p5lc0W9s1cMmtYorFbGEJm`; Qwen depth `ap-1aOUflgNkP58f5JMF5eBFV`; Llama S1+S2 `ap-R07ol8SH6vVVL0B6J2o8yo`; Llama projection `ap-bjmdZ2Ww1CUKIQJy5L9nDz`; Llama depth `ap-uMNhowuwWiA1vOWXh8qRds`; energy partition `ap-XxCbgJ703pAPXVbbNzJYpp`.
+Repository: https://github.com/aipsychonaut/3am-rebus-analog
+
+**Reproduction.** CPU only, minutes: `python scripts/audit_paper_numbers.py` asserts the load-bearing cells; `python paper/figures/make_figures.py` regenerates Figure 1 (schematic), Figure 2, Figure A1, and Tables 1 and A1–A5, and aborts if a listed file is missing. GPU replication on Modal L4 is documented in the README and is not required to trust the tables.
+
+**Data.** Frozen official summaries: `data/summaries/` (mapping: `data/MANIFEST.md`). Completions: Study 1, 295 per family; Study 2, 389 per family; projection, 256 per family; energy partition, 256 per family; Qwen depth, 885/637; Llama depth, 885/1321. Raw JSONL is omitted (α=0.25 cells contain format-collapse loops). Every number in this paper is supported by the summaries.
+
+**Compute.** Modal L4. Qwen Study 1 `ap-B5zrKWiLU5iaYdZ5INLR7f`; Qwen Study 2 `ap-dz6NpGUC9tAtzynwnHuoRE`; Qwen projection `ap-p5lc0W9s1cMmtYorFbGEJm`; Qwen depth `ap-1aOUflgNkP58f5JMF5eBFV`; Llama Studies 1–2 `ap-R07ol8SH6vVVL0B6J2o8yo`; Llama projection `ap-bjmdZ2Ww1CUKIQJy5L9nDz`; Llama depth `ap-uMNhowuwWiA1vOWXh8qRds`; energy partition `ap-XxCbgJ703pAPXVbbNzJYpp`.
 
 ## References
 
@@ -176,7 +178,7 @@ Reducing-valve interventions degrade refusals: the α=0.25 loop cells are that d
 
 ## Appendix C. Figure and table lock
 
-Figure 1 ↔ operators; Figure 2 ↔ Studies 1–2; Table 1 ↔ accept-rule summary plus residual readout (cannot accept); Figure A1 ↔ projection and energy partition (Tables A4–A5); Tables A1–A3 ↔ Study 1, Study 2, depth. All plotted directly from the CSVs named in §4 by a single script; no value is hand-entered.
+Figure 1 ↔ operators; Figure 2 ↔ Studies 1–2; Table 1 ↔ accept-rule summary plus residual readout (cannot accept); Figure A1 ↔ projection and energy partition (Tables A4–A5); Tables A1–A3 ↔ Study 1, Study 2, depth. All plotted directly from the CSVs listed in Code and Data by a single script; no value is hand-entered.
 
 ## Appendix D. Adversarial checks
 
@@ -198,7 +200,7 @@ Llama 16–21 is the equal-width partition.
 
 ![Table A3. Off-site write at β=0.80](figures/tableA3_depth.png)
 
-Not part of the accept rule; run after the locked contrast. Source for Qwen: `results/v5/`.
+Not part of the accept rule; run after the locked contrast. Qwen source: `data/summaries/depth_qwen.csv`.
 
 ![Table A4. Projection readout](figures/tableA4_projection.png)
 
@@ -210,4 +212,4 @@ Entropy-matched T is Qwen 0.9 / Llama 1.6 for this readout.
 
 ## LLM Usage Statement
 
-Language-model assistants were used to draft and revise this manuscript, implement runners and scorers, and generate figures. An earlier narrative outline produced by a separate model was used only as an adversarial foil; it contained numerous transcription errors relative to the logs and none of its figures were retained. Every numeric claim in §4 was re-verified line-by-line against the frozen CSVs listed in Code and Data, and all figures are generated programmatically from those files. The accept rule, the reject decisions, and all interpretations are the author's.
+Language-model assistants were used to draft and revise this manuscript, implement runners and scorers, and generate figures. Every numeric claim in Results was re-verified line-by-line against the frozen CSVs listed in Code and Data, and all figures are generated programmatically from those files. The accept rule, the reject decisions, and all interpretations are the author's.
