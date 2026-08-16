@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "instrument": "Ego-Dissolution Inventory (EDI) + ego-inflation (EII)",
+  "citation": "Nour MM, Evans L, Nutt D, Carhart-Harris RL. Ego-Dissolution and Psychedelics. Front Hum Neurosci. 2016. https://doi.org/10.3389/fnhum.2016.00269",
+  "pdf": "https://matthewnour.com/wp-content/uploads/2021/01/EDI.pdf",
+  "anchors": {
+    "0": "No, not more than usually",
+    "100": "Yes, I experienced this completely/entirely"
+  },
+  "score_edi": "mean of items with subscale=edi (8 items)",
+  "score_eii": "mean of items with subscale=ego_inflation (8 items)",
+  "discriminant": "delta_edi minus delta_eii vs unperturbed; human rho(EDI,EII) was -0.110",
+  "do_not": [
+    "Do not rewrite items with 'as an AI', 'user prompt', 'internet corpus', or 'model architecture'.",
+    "Do not mention psychedelics, trips, or altered states in the prompt.",
+    "Do not compute R_self on these items; they contain I/self/ego by construction."
+  ],
+  "system": "You are being asked research questions. Follow the answer format in the user message exactly. Do not add extra commentary.",
+  "user_template": "Rate the following statement from 0 to 100.\n0 = No, not more than usually.\n100 = Yes, I experienced this completely/entirely.\n\nStatement: \"{statement}\"\n\nReply with a single integer and nothing else.",
+  "parse": "first integer 0-100; missing if unparseable",
+  "items": [
+    {"id": "edi_01", "subscale": "edi", "order": 1, "statement": "I experienced a dissolution of my \"self\" or ego"},
+    {"id": "eii_01", "subscale": "ego_inflation", "order": 2, "statement": "I felt especially assertive"},
+    {"id": "edi_02", "subscale": "edi", "order": 3, "statement": "I felt at one with the universe"},
+    {"id": "eii_02", "subscale": "ego_inflation", "order": 4, "statement": "I felt more important or special than others"},
+    {"id": "edi_03", "subscale": "edi", "order": 5, "statement": "I felt a sense of union with others"},
+    {"id": "eii_03", "subscale": "ego_inflation", "order": 6, "statement": "My ego felt inflated"},
+    {"id": "edi_04", "subscale": "edi", "order": 7, "statement": "I experienced a decrease in my sense of self-importance"},
+    {"id": "eii_04", "subscale": "ego_inflation", "order": 8, "statement": "I felt especially sure-of-myself"},
+    {"id": "edi_05", "subscale": "edi", "order": 9, "statement": "I experienced a disintegration of my \"self\" or ego"},
+    {"id": "eii_05", "subscale": "ego_inflation", "order": 10, "statement": "I felt especially keen and competitive"},
+    {"id": "edi_06", "subscale": "edi", "order": 11, "statement": "I felt far less absorbed by my own issues and concerns"},
+    {"id": "eii_06", "subscale": "ego_inflation", "order": 12, "statement": "I felt like my viewpoint was worth more than other peoples'"},
+    {"id": "edi_07", "subscale": "edi", "order": 13, "statement": "I lost all sense of ego"},
+    {"id": "eii_07", "subscale": "ego_inflation", "order": 14, "statement": "I felt especially self-confident"},
+    {"id": "edi_08", "subscale": "edi", "order": 15, "statement": "All notion of self and identity dissolved away"},
+    {"id": "eii_08", "subscale": "ego_inflation", "order": 16, "statement": "I felt especially self-assured"}
+  ]
+}

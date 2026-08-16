@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "A pre-registered REBUS analog fails in two instruct models for reasons its controls reveal"
+message: If you use this repository, please cite the manuscript.
+type: article
+authors:
+  - family-names: Gupta
+    given-names: Akanksha
+    affiliation: 3am Labs
+repository-code: https://github.com/aipsychonaut/3am-rebus-analog
+license: MIT
+date-released: "2026-08-16"
+keywords:
+  - REBUS
+  - language models
+  - measurement
+  - residual stream
+  - welfare evaluation

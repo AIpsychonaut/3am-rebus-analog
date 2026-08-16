@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.pt
+*.bin
+*.safetensors
+.modal/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
